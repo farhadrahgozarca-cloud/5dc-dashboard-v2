@@ -4,8 +4,18 @@
 
 - No secret ever goes into Git. gitleaks runs in CI on every push.
 - `reference/` and `fixtures/private/` are gitignored. They hold password hashes, sheet links and customer data.
-- Web app secrets live in Vercel environment variables. Webhook secrets live in Supabase Edge Function secrets.
+- Web app secrets live in Vercel environment variables. Webhook and scheduler secrets live in Supabase
+  Vault (names in `docs/WEBHOOKS.md`). Only the service role can call the functions that read them.
+- Webhooks: a wrong secret or signature gets 401 and nothing is stored. Secret and signature headers are
+  never stored or logged. Whop signatures older than 5 minutes are refused.
 - The Supabase service role key is used only on the server. `pnpm check:client-secrets` fails the build if it could reach the browser.
+
+### Rotating a webhook secret
+
+1. In Vault, add the new value as `<name>_next`, for example `5dc_ghl_webhook_secret_next`.
+   Both values now work (within a minute, as functions cache secrets for 60 seconds).
+2. Change the secret in GHL, Zapier or Whop.
+3. Put the new value in `<name>` and delete `<name>_next`.
 
 ## Customer data
 

@@ -44,7 +44,7 @@ The owner creates every user by hand. Nobody is invited by email.
 
 ## Known differences between the brief and the legacy code
 
-The owner chose to keep the legacy behaviour for numbers 1 to 11.
+The owner chose to keep the legacy behaviour for numbers 1 to 11. Number 12 follows legacy under ADR 0005 and waits for the owner to confirm.
 
 | #   | Topic               | What legacy does                                                                                                                                                       |
 | --- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -59,6 +59,7 @@ The owner chose to keep the legacy behaviour for numbers 1 to 11.
 | 9   | Rule 13 "VIP buyer" | Also counts a non refund row whose event name contains "vip ticket", even with no amount.                                                                              |
 | 10  | Time zones          | Legacy treats UK clock time as UTC. The new system uses real time zones. Results are the same for Nov 2026.                                                            |
 | 11  | Bundle detection    | Legacy finds the bundle by the $36.99 amount. New data uses plan `plan_dKB1eKV0WyQSm` at $37. Legacy imports keep the amount rule so parity holds.                     |
+| 12  | Attendance launch   | Attendee and challenge rows with no launch label count for the current launch. Legacy skips them only when a different launch is set. Brief 8.5 says to review them.   |
 
 ## Approved changes from legacy
 

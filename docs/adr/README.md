@@ -14,3 +14,4 @@ Add a new file for a new decision. Do not rewrite old ones. Mark them "Replaced 
 | [0007](0007-usernames-without-email-provider.md) | Usernames and admin set passwords, no email provider | Accepted                 |
 | [0008](0008-api-schema-only.md)                  | The web app calls only the `api` schema              | Accepted                 |
 | [0009](0009-database-conventions.md)             | Database conventions in a shared Supabase project    | Accepted                 |
+| [0010](0010-ingestion-pipeline.md)               | Ingestion pipeline: the raw inbox is the queue       | Accepted                 |

@@ -4,6 +4,20 @@ All notable changes, newest first.
 
 ## Unreleased
 
+### Phase 2: ingestion
+
+- Three webhook functions (GHL, Whop, Zapier) on `peter-dashboard`. They check the secret or Whop
+  signature, rate limit, size and JSON, store the raw body and answer at once.
+- Duplicates are answered with 200 and stored once. Bad secrets get 401 and store nothing.
+- A processor function, run by `pg_cron` every 10 seconds only when work is waiting, with retries,
+  backoff, dead letters, alerts and a review queue.
+- Zapier mappers for paid ads rows, webinar and challenge attendance, Breakout Session, soft apps and
+  other events. GHL and Whop events are kept until their mappers are written from real samples.
+- Webhook secrets in Supabase Vault, with a second secret for rotation without downtime.
+- The legacy date reader, plus UK time zone handling for times sent without an offset.
+- Zod schemas for the Zapier envelope and each event type.
+- Live smoke test on the project: accepted, duplicate, wrong secret and processed as ignored.
+
 ### Phase 1: database
 
 - Eight schemas in the `peter-dashboard` Supabase project: ingest, config, core, derived, ads, app, ops, api.
