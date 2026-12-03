@@ -8,7 +8,6 @@ import { join, extname } from 'node:path';
 const ROOT = process.cwd();
 const SECRET_NAMES = [
   'SUPABASE_SERVICE_ROLE_KEY',
-  'SENTRY_AUTH_TOKEN',
   'GHL_WEBHOOK_SECRET',
   'WHOP_WEBHOOK_SECRET',
   'ZAPIER_WEBHOOK_SECRET',

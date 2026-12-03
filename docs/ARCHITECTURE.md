@@ -23,8 +23,8 @@ flowchart LR
   end
   API --> WEB[Next.js on Vercel]
   WEB --> USERS[Exec, Affiliate Manager, Partners, Peter's team]
-  WEB -. errors .-> SENTRY[Sentry]
-  PE -. errors .-> SENTRY
+  PE -. errors .-> OPS[(ops.errors)]
+  WEB -. errors .-> OPS
 ```
 
 ## How data moves
