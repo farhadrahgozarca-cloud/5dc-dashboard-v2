@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@5dc/engine": "workspace:*",
+    "@5dc/ingest": "workspace:*",
     "@electric-sql/pglite": "0.6.1",
     "@electric-sql/pglite-pgtap": "0.1.1",
     "@types/node": "^24",

@@ -43,6 +43,10 @@ jobs:
         run: |
           pnpm --filter @5dc/db-tests gen:dictionary
           git diff --exit-code docs/DATA_DICTIONARY.md
+      - name: Edge Function bundles are up to date
+        run: |
+          pnpm --filter @5dc/ingest build:functions
+          git diff --exit-code supabase/functions
       - run: pnpm build
       - name: Client secret check
         run: pnpm check:client-secrets

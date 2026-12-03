@@ -3,7 +3,14 @@
   "extends": ["//"],
   "tasks": {
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/supabase/migrations/**", "$TURBO_ROOT$/supabase/tests/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/supabase/migrations/**",
+        "$TURBO_ROOT$/supabase/tests/**",
+        "$TURBO_ROOT$/packages/ingest/src/**",
+        "$TURBO_ROOT$/packages/schemas/src/**",
+        "$TURBO_ROOT$/packages/engine/src/**"
+      ],
       "outputs": []
     }
   }
