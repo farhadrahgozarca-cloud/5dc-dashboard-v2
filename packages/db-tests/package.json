@@ -1,0 +1,21 @@
+{
+  "name": "@5dc/db-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runs every migration and every pgTAP test on an in-memory Postgres (PGlite). No Docker needed.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "gen:dictionary": "node src/gen-data-dictionary.ts && prettier --write ../../docs/DATA_DICTIONARY.md"
+  },
+  "devDependencies": {
+    "@5dc/engine": "workspace:*",
+    "@electric-sql/pglite": "0.6.1",
+    "@electric-sql/pglite-pgtap": "0.1.1",
+    "@types/node": "^24",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
