@@ -1,0 +1,10 @@
+reference/
+fixtures/private/
+node_modules/
+.next/
+.turbo/
+coverage/
+pnpm-lock.yaml
+supabase/.temp/
+apps/web/AGENTS.md
+packages/db-types/src/database.ts

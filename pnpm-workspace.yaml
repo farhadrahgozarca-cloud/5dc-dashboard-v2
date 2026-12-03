@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages allowed to run install scripts. Everything else is blocked (supply chain safety).
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  supabase: true

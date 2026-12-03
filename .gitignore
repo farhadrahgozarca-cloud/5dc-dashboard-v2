@@ -1,0 +1,38 @@
+# Private material: never commit (legacy file holds password hashes and sheet links)
+/reference/
+/fixtures/private/
+parity-report.html
+
+# Dependencies and build output
+node_modules/
+.pnp
+.pnp.*
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+
+# Tooling
+.vercel
+.DS_Store
+Thumbs.db
+npm-debug.log*
+pnpm-debug.log*
+playwright-report/
+test-results/
