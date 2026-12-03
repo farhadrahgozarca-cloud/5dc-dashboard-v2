@@ -1,0 +1,8 @@
+title = "5DC dashboard gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template files with empty values"
+paths = ['''\.env\.example$''', '''pnpm-lock\.yaml$''']
