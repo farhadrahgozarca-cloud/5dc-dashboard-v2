@@ -43,14 +43,17 @@ flowchart LR
 
 | Schema    | What it holds                                                    |
 | --------- | ---------------------------------------------------------------- |
-| `ingest`  | Raw webhook bodies, exactly as received. Append only.            |
-| `config`  | Launches, products, plans, partners, multiplier windows, prizes. |
-| `core`    | Clean contacts, events, payments and refunds.                    |
+| `ingest`  | Raw webhook bodies exactly as received, and dead letters.        |
+| `config`  | Launches, products, plans, multiplier windows, prizes, settings. |
+| `core`    | Clean contacts, partners, events, payments and refunds.          |
 | `derived` | Engine output. Rebuilt by `recompute`.                           |
 | `ads`     | Paid ads rows and spend.                                         |
-| `app`     | Users, roles, partner links, settings.                           |
-| `ops`     | Job runs, dead letters, review queue, audit log.                 |
+| `app`     | Dashboard users, roles and the audit log.                        |
+| `ops`     | Job runs, alerts and the review queue.                           |
 | `api`     | The only schema the web app can call. Functions and views only.  |
+
+Every table and column is described in [DATA_DICTIONARY.md](DATA_DICTIONARY.md). The conventions are in
+[ADR 0009](adr/0009-database-conventions.md).
 
 ## Where code runs
 

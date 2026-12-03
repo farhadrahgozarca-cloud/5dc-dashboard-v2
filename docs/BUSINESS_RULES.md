@@ -67,6 +67,16 @@ The owner chose to keep the legacy behaviour for numbers 1 to 11.
 | Exact refund matching | Whop refunds name the payment they refund. The new system uses that link directly.       |
 | FAQ time wording      | The FAQ said Eastern Time. The code and the rules card use UK time. The FAQ now says UK. |
 
+## Assumptions waiting for the owner
+
+These are set in the Nov 2026 config. Each is easy to change in one row.
+
+| Topic              | What we assumed                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Refund window end  | Ends 17 Dec 2026 at 00:00 UK time, so refunds on 16 Dec still count (the FAQ says "through December 16").            |
+| Archived paid plan | `plan_2iGsKEprQxgop` (archived Paid funnel bundle) is not a paid media plan, to match the legacy `paidPlanIds` list. |
+| Extra roles        | `super_admin` (Exec plus user management) and `team` (Peter's team, sees the Exec view) are separate roles.          |
+
 ## Final Nov 2026 results
 
 The legacy system produces the final Nov 2026 standings and payouts. Front end sales, back end sales

@@ -13,3 +13,4 @@ Add a new file for a new decision. Do not rewrite old ones. Mark them "Replaced 
 | [0006](0006-money-from-whop-webhooks-only.md)    | Money comes only from Whop webhooks                  | Accepted                 |
 | [0007](0007-usernames-without-email-provider.md) | Usernames and admin set passwords, no email provider | Accepted                 |
 | [0008](0008-api-schema-only.md)                  | The web app calls only the `api` schema              | Accepted                 |
+| [0009](0009-database-conventions.md)             | Database conventions in a shared Supabase project    | Accepted                 |
