@@ -26,3 +26,11 @@ language sql stable
 as $$ select nullif(current_setting('request.jwt.claim.role', true), '') $$;
 
 grant usage on schema auth, extensions to anon, authenticated, service_role;
+
+-- Supabase Vault stand in. On Supabase, vault.decrypted_secrets is a view over encrypted secrets.
+create schema vault;
+create table vault.decrypted_secrets (
+  id uuid primary key default gen_random_uuid(),
+  name text unique,
+  decrypted_secret text
+);

@@ -2401,6 +2401,10 @@ export type Database = {
     }
     Functions: {
       email_key: { Args: { e: string }; Returns: string }
+      match_attendee: {
+        Args: { p_email: string; p_ghl_id: string }
+        Returns: string
+      }
       name_key: { Args: { n: string }; Returns: string }
       phone_key: { Args: { p: string }; Returns: string }
     }
@@ -2963,7 +2967,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      mark_dirty: { Args: { p_launch_id: string }; Returns: undefined }
     }
     Enums: {
       attribution_rule:
@@ -3085,6 +3089,34 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_limits: {
+        Row: {
+          created_at: string
+          hits: number
+          ip: unknown
+          source: Database["ingest"]["Enums"]["source_name"]
+          updated_at: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          hits?: number
+          ip: unknown
+          source: Database["ingest"]["Enums"]["source_name"]
+          updated_at?: string
+          window_start: string
+        }
+        Update: {
+          created_at?: string
+          hits?: number
+          ip?: unknown
+          source?: Database["ingest"]["Enums"]["source_name"]
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       raw_events: {
         Row: {
           attempts: number
@@ -3095,16 +3127,20 @@ export type Database = {
           idempotency_key: string
           last_error: string | null
           launch_id: string | null
+          locked_until: string | null
+          next_attempt_at: string | null
           occurred_at: string | null
           payload: NonNullable<Json>
           payload_sha256: string
           processed_at: string | null
           received_at: string
+          request_id: string | null
           request_ip: unknown
           signature_valid: boolean | null
           source: Database["ingest"]["Enums"]["source_name"]
           source_event_id: string | null
           status: Database["ingest"]["Enums"]["event_status"]
+          target: Database["ingest"]["Enums"]["event_target"] | null
           updated_at: string
         }
         ComputedFields: never
@@ -3117,16 +3153,20 @@ export type Database = {
           idempotency_key: string
           last_error?: string | null
           launch_id?: string | null
+          locked_until?: string | null
+          next_attempt_at?: string | null
           occurred_at?: string | null
           payload: NonNullable<Json>
           payload_sha256: string
           processed_at?: string | null
           received_at?: string
+          request_id?: string | null
           request_ip?: unknown
           signature_valid?: boolean | null
           source: Database["ingest"]["Enums"]["source_name"]
           source_event_id?: string | null
           status?: Database["ingest"]["Enums"]["event_status"]
+          target?: Database["ingest"]["Enums"]["event_target"] | null
           updated_at?: string
         }
         Update: {
@@ -3138,16 +3178,20 @@ export type Database = {
           idempotency_key?: string
           last_error?: string | null
           launch_id?: string | null
+          locked_until?: string | null
+          next_attempt_at?: string | null
           occurred_at?: string | null
           payload?: NonNullable<Json>
           payload_sha256?: string
           processed_at?: string | null
           received_at?: string
+          request_id?: string | null
           request_ip?: unknown
           signature_valid?: boolean | null
           source?: Database["ingest"]["Enums"]["source_name"]
           source_event_id?: string | null
           status?: Database["ingest"]["Enums"]["event_status"]
+          target?: Database["ingest"]["Enums"]["event_target"] | null
           updated_at?: string
         }
         Relationships: []
@@ -3157,6 +3201,7 @@ export type Database = {
           created_at: string
           id: string
           is_active: boolean
+          is_processing_enabled: boolean
           last_received_at: string | null
           name: Database["ingest"]["Enums"]["source_name"]
           secret_name: string | null
@@ -3167,6 +3212,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_active?: boolean
+          is_processing_enabled?: boolean
           last_received_at?: string | null
           name: Database["ingest"]["Enums"]["source_name"]
           secret_name?: string | null
@@ -3176,6 +3222,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_active?: boolean
+          is_processing_enabled?: boolean
           last_received_at?: string | null
           name?: Database["ingest"]["Enums"]["source_name"]
           secret_name?: string | null
@@ -3188,7 +3235,89 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_events: {
+        Args: { p_limit?: number; p_lock_seconds?: number }
+        Returns: {
+          attempts: number
+          created_at: string
+          event_type: string | null
+          headers: NonNullable<Json>
+          id: string
+          idempotency_key: string
+          last_error: string | null
+          launch_id: string | null
+          locked_until: string | null
+          next_attempt_at: string | null
+          occurred_at: string | null
+          payload: NonNullable<Json>
+          payload_sha256: string
+          processed_at: string | null
+          received_at: string
+          request_id: string | null
+          request_ip: unknown
+          signature_valid: boolean | null
+          source: Database["ingest"]["Enums"]["source_name"]
+          source_event_id: string | null
+          status: Database["ingest"]["Enums"]["event_status"]
+          target: Database["ingest"]["Enums"]["event_target"] | null
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "raw_events"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      current_launch: { Args: Record<PropertyKey, never>; Returns: string }
+      fail_event: {
+        Args: { p_error: string; p_id: string; p_retry?: boolean }
+        Returns: Database["ingest"]["Enums"]["event_status"]
+      }
+      finish_event: {
+        Args: {
+          p_id: string
+          p_launch_id: string
+          p_note: string
+          p_status: Database["ingest"]["Enums"]["event_status"]
+          p_target: Database["ingest"]["Enums"]["event_target"]
+        }
+        Returns: undefined
+      }
+      hit_rate_limit: {
+        Args: {
+          p_ip: unknown
+          p_limit?: number
+          p_source: Database["ingest"]["Enums"]["source_name"]
+        }
+        Returns: boolean
+      }
+      match_event: {
+        Args: {
+          p_event_name: string
+          p_source: Database["ingest"]["Enums"]["source_name"]
+        }
+        Returns: Database["ingest"]["Enums"]["event_target"]
+      }
+      record_raw_events: {
+        Args: {
+          p_events: Json
+          p_headers: Json
+          p_request_id: string
+          p_request_ip: unknown
+          p_source: Database["ingest"]["Enums"]["source_name"]
+        }
+        Returns: {
+          duplicate: boolean
+          id: string
+          idx: number
+        }[]
+      }
+      resolve_launch: { Args: { p_label: string }; Returns: string }
+      webhook_secrets: {
+        Args: { p_source: Database["ingest"]["Enums"]["source_name"] }
+        Returns: string[]
+      }
     }
     Enums: {
       event_status:
@@ -3359,8 +3488,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_review_item: {
+        Args: {
+          p_details: Json
+          p_kind: Database["ops"]["Enums"]["review_kind"]
+          p_launch_id: string
+          p_ref_id: string
+          p_ref_table: string
+        }
+        Returns: undefined
+      }
       apply_table_conventions: {
         Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      kick_processor: { Args: Record<PropertyKey, never>; Returns: undefined }
+      processor_secret: { Args: Record<PropertyKey, never>; Returns: string }
+      raise_alert: {
+        Args: {
+          p_kind: string
+          p_message: string
+          p_severity: Database["ops"]["Enums"]["alert_severity"]
+        }
         Returns: undefined
       }
     }

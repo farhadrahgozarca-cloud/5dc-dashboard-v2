@@ -82,6 +82,19 @@ Maps an event name from a source to the clean table it belongs in. Editable in A
 | `created_at`  | `timestamp with time zone` | no            | When the row was created.                                 |
 | `updated_at`  | `timestamp with time zone` | no            | When the row was last changed. Kept current by a trigger. |
 
+### `ingest.rate_limits`
+
+Webhook request counters per source, IP and second. Old rows are cleared as new ones arrive.
+
+| Column         | Type                       | Empty allowed | Meaning                                                   |
+| -------------- | -------------------------- | ------------- | --------------------------------------------------------- |
+| `source`       | `ingest.source_name`       | no            | Source the request was for.                               |
+| `ip`           | `inet`                     | no            | Caller IP address. 0.0.0.0 when unknown.                  |
+| `window_start` | `timestamp with time zone` | no            | Start of the one second window.                           |
+| `hits`         | `integer`                  | no            | Requests in the window.                                   |
+| `created_at`   | `timestamp with time zone` | no            | When the row was created.                                 |
+| `updated_at`   | `timestamp with time zone` | no            | When the row was last changed. Kept current by a trigger. |
+
 ### `ingest.raw_events`
 
 Every webhook body exactly as received. Only the status fields ever change. The same event delivered twice is stored once.
@@ -107,20 +120,25 @@ Every webhook body exactly as received. Only the status fields ever change. The 
 | `request_ip`      | `inet`                     | yes           | IP address the webhook came from.                                                                                 |
 | `created_at`      | `timestamp with time zone` | no            | When the row was created.                                                                                         |
 | `updated_at`      | `timestamp with time zone` | no            | When the row was last changed. Kept current by a trigger.                                                         |
+| `request_id`      | `text`                     | yes           | x-request-id of the webhook request that stored this event, for matching log lines.                               |
+| `target`          | `ingest.event_target`      | yes           | Clean table the event was mapped into.                                                                            |
+| `next_attempt_at` | `timestamp with time zone` | yes           | Earliest time of the next processing attempt after a failure.                                                     |
+| `locked_until`    | `timestamp with time zone` | yes           | A processor run holds the event until this time. After it passes, another run may take it.                        |
 
 ### `ingest.sources`
 
 Webhook sources. Secrets live in Supabase Vault or Edge Function secrets, never in this table.
 
-| Column             | Type                       | Empty allowed | Meaning                                                            |
-| ------------------ | -------------------------- | ------------- | ------------------------------------------------------------------ |
-| `id`               | `uuid`                     | no            | Unique row ID.                                                     |
-| `name`             | `ingest.source_name`       | no            | Source name.                                                       |
-| `is_active`        | `boolean`                  | no            | False to refuse events from this source.                           |
-| `secret_name`      | `text`                     | yes           | Name of the secret that checks this source, not the secret itself. |
-| `last_received_at` | `timestamp with time zone` | yes           | When the last event from this source arrived.                      |
-| `created_at`       | `timestamp with time zone` | no            | When the row was created.                                          |
-| `updated_at`       | `timestamp with time zone` | no            | When the row was last changed. Kept current by a trigger.          |
+| Column                  | Type                       | Empty allowed | Meaning                                                                                                                 |
+| ----------------------- | -------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `id`                    | `uuid`                     | no            | Unique row ID.                                                                                                          |
+| `name`                  | `ingest.source_name`       | no            | Source name.                                                                                                            |
+| `is_active`             | `boolean`                  | no            | False to refuse events from this source.                                                                                |
+| `secret_name`           | `text`                     | yes           | Vault secret name prefix. The receiver accepts <prefix> and <prefix>_next, so a secret can be rotated without downtime. |
+| `last_received_at`      | `timestamp with time zone` | yes           | When the last event from this source arrived.                                                                           |
+| `created_at`            | `timestamp with time zone` | no            | When the row was created.                                                                                               |
+| `updated_at`            | `timestamp with time zone` | no            | When the row was last changed. Kept current by a trigger.                                                               |
+| `is_processing_enabled` | `boolean`                  | no            | True when the processor maps this source's events. Off until its mappers exist.                                         |
 
 ## Schema `config`
 
