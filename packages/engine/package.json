@@ -1,0 +1,19 @@
+{
+  "name": "@5dc/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pure TypeScript business rules (ported from the legacy PS engine). No Node or Deno specific APIs.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

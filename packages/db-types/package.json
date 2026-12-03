@@ -1,0 +1,17 @@
+{
+  "name": "@5dc/db-types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript types generated from the database with `supabase gen types`. Generated in Phase 1; never edit by hand.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
