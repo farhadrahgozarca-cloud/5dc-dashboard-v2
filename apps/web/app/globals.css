@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+:root {
+  --navy-950: #070d1f;
+  --navy-900: #0b1530;
+  --navy-800: #13214a;
+  --gold-400: #e7c56b;
+  --gold-500: #d4a93f;
+  --ink-100: #eef1f8;
+  --ink-300: #b6bfd6;
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-ink-100: var(--ink-100);
+  --color-ink-300: var(--ink-300);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Full viewport background so no white ever shows around or below the page. */
+html,
+body {
+  min-height: 100%;
+  background-color: var(--navy-950);
+  color: var(--ink-100);
+}
+
+body {
+  background-image: radial-gradient(1200px 600px at 50% -10%, var(--navy-800), var(--navy-950) 70%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+}
