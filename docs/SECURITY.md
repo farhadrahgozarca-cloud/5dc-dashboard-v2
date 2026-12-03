@@ -9,7 +9,7 @@
 
 ## Customer data
 
-- Only Exec users can see customer emails and phones. Masking happens in SQL, not in the browser.
+- Only super admin, Exec and Peter's team users can see customer emails and phones. Masking happens in SQL, not in the browser.
 - Logs and payload samples are redacted before they are saved.
 - Partners see their own customers as "First L." only.
 

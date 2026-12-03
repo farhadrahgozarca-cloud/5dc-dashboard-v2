@@ -10,8 +10,37 @@ and it follows the legacy dashboard exactly. Phase 3 fills in each rule with its
 - The bundle is plan `plan_dKB1eKV0WyQSm` at $37.
 - Balance payments have no product ID yet. They are recognised by the GHL event name, as in legacy.
 - `plan_GQeZEMNjCEsuy` and `plan_N7SAl3mBic89j` are for the Paid funnel only.
-- The full product and plan list comes from the "Whop Products" tab. It is loaded as seed data in Phase 1.
+- The product and plan list below comes from the "Whop Products" tab (read Dec 3, 2026). It becomes seed data in Phase 1.
+
+### Products and plans
+
+| Product ID           | What it is                    | Plans                                                                                                    | Legacy group             |
+| -------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `prod_m6GsbVIqmVq6c` | VIP Ticket                    | Affiliate: `plan_qTTVkyXVqJDz3`, `plan_Td41mALVdC8Gi`, `plan_TMEilHHWmVtoJ`, bundle `plan_dKB1eKV0WyQSm` | VIP                      |
+|                      |                               | Paid: `plan_GQeZEMNjCEsuy`, `plan_N7SAl3mBic89j`, archived bundle `plan_2iGsKEprQxgop`                   | VIP                      |
+| `prod_e6HR8Phg4ARrS` | $10 Bring a Friend            | `plan_JUAsOJacA8JdU`                                                                                     | VIP                      |
+| `prod_vyRvRaVu1tQVa` | General Ticket, $27           | `plan_5zvpRy1XZpmHG`                                                                                     | Front end, no commission |
+| `prod_dvZPSUXj3ZkUX` | VIP Ticket Upgrade            | `plan_ChL2PgfkTcn1T`                                                                                     | Front end, no commission |
+| `prod_xdMApHFQfTWT3` | Initiate Deposit, $497        | `plan_8MSvX9PruASFp`                                                                                     | Back end                 |
+| `prod_bNepcuD5jlpaj` | Master Deposit, $497          | `plan_XWvcWwaPoBVws`                                                                                     | Back end                 |
+| `prod_iEJCBdJJP58kP` | Council Deposit, $4,997       | `plan_AHqg7uL19rgSL`                                                                                     | Back end                 |
+| `prod_tANzGiWNWLc6D` | Re-sits (QAFC $497, EMF $997) | `plan_0OijCtT9RpWKN`, `plan_xLlTIItw8Gxx3`                                                               | Back end                 |
+
+The VIP, back end and paid plan lists match the legacy settings exactly.
+
 - Times use the GHL location time zone.
+
+## Roles
+
+| Role              | Who                     | Sees                                                             |
+| ----------------- | ----------------------- | ---------------------------------------------------------------- |
+| Super admin       | farhad@tritongrowth.com | Everything Exec sees, plus user management and admin tools.      |
+| Exec              | `exec`                  | Every tab, including customer emails and phones.                 |
+| Peter's team      | `petersage`             | The Exec view, including customer emails and phones.             |
+| Affiliate Manager | `affmanager`            | Overview, Partner List and Leaderboard, as in legacy.            |
+| Partner           | Partner code            | Only their own stats, assets, payouts and the FAQ, as in legacy. |
+
+The owner creates every user by hand. Nobody is invited by email.
 
 ## Known differences between the brief and the legacy code
 

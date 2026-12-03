@@ -4,7 +4,8 @@ This repo is version 2 of the Peter Sage 5DC affiliate and JV promo dashboard.
 
 ## Hard rules
 
-- Never read from, write to, or delete anything in the existing Supabase project `peter_dashboard`, its `reporting_log` table, or its `reporting-log-webhook` function.
+- The database lives in the existing Supabase project `peter-dashboard` (Mehdi's org), by the owner's choice. Everything we build goes in our own schemas.
+- In that project, never read from, write to, or delete the existing `reporting_log` table, the `reporting-log-webhook` function, or anything else we did not create. Never change project settings in a way that could break them.
 - Never change the legacy system: the Google Sheets, the GHL page that hosts the legacy dashboard, or the legacy HTML.
 - `reference/` and `fixtures/private/` are gitignored. They hold password hashes, sheet links and customer data. Never commit them, never copy from them into committed files.
 - No secrets in Git. Keys live in environment variables or Supabase Vault.
