@@ -39,6 +39,26 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Data dictionary is up to date
+        run: |
+          pnpm --filter @5dc/db-tests gen:dictionary
+          git diff --exit-code docs/DATA_DICTIONARY.md
       - run: pnpm build
       - name: Client secret check
         run: pnpm check:client-secrets
+
+  database:
+    name: Migrations and pgTAP on real Supabase Postgres
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start a throwaway local Supabase database
+        run: pnpm exec supabase db start
+      - name: Run pgTAP tests
+        run: pnpm exec supabase test db
