@@ -18,9 +18,9 @@
     "check:client-secrets": "node scripts/check-client-secrets.mjs"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "supabase": "^3.5.0",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "typescript": "^5.9.3"
   }
 }
