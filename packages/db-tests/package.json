@@ -13,8 +13,8 @@
   "devDependencies": {
     "@5dc/engine": "workspace:*",
     "@5dc/ingest": "workspace:*",
-    "@electric-sql/pglite": "0.6.1",
-    "@electric-sql/pglite-pgtap": "0.1.1",
+    "@electric-sql/pglite": "0.6.2",
+    "@electric-sql/pglite-pgtap": "0.1.2",
     "@types/node": "^24",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
